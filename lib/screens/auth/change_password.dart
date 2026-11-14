@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+
+import '../routes/widget.dart';
 
 class ChooseNewPasswordScreen extends StatelessWidget {
   const ChooseNewPasswordScreen({super.key});
@@ -16,7 +19,7 @@ class ChooseNewPasswordScreen extends StatelessWidget {
               padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
               child: IconButton(
                 icon: Icon(Icons.arrow_back, color: isDark ? Colors.white70 : Colors.black87),
-                onPressed: () => Navigator.of(context).pop(),
+                onPressed: () => context.push(AppRoutes.forgotPasswordScreen),
               ),
             ),
             Expanded(

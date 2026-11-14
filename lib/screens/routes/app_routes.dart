@@ -28,6 +28,8 @@ class AppRoutes {
   // authentication screens
   static const String welcomeScreen = '/welcome-screen';
   static const String forgotPasswordScreen = '/forgot-password';
+  static const String otpCodeScreen = '/otp-code';
+  static const String changePasswordScreen = '/change-password';
 
   // Math diagnostic check
   static const String mathDiagnostic = '/math-diagnostic';
@@ -142,6 +144,14 @@ class AppRouter {
       GoRoute(
         path: AppRoutes.forgotPasswordScreen,
         builder: (context, state) => const ResetPasswordScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.otpCodeScreen,
+        builder: (context, state) => const OtpCodeScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.changePasswordScreen,
+        builder: (context, state) => const ChooseNewPasswordScreen(),
       ),
 
       // ── Math diagnostic check ───────────────────────────────────────────
