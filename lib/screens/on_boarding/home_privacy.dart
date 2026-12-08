@@ -193,59 +193,27 @@ class _HomePrivacyScreenState extends State<HomePrivacyScreen> {
 
                             // Their phone number field
                             const Text(
-                              "Their phone number",
+                              "Their email address",
                               style: TextStyle(
                                 fontSize: 13,
                                 fontWeight: FontWeight.w600,
                               ),
                             ),
                             const SizedBox(height: 6),
-                            Row(
-                              children: [
-                                Container(
-                                  padding: const EdgeInsets.symmetric(
-                                    horizontal: 10,
-                                    vertical: 14,
-                                  ),
-                                  decoration: BoxDecoration(
-                                    color: isDark
-                                        ? const Color(0xFF241A10)
-                                        : const Color(0xFFFAF6F2),
-                                    borderRadius: BorderRadius.circular(12),
-                                  ),
-                                  child: const Row(
-                                    children: [
-                                      Text("🇳🇬"),
-                                      SizedBox(width: 4),
-                                      Text(
-                                        "+234",
-                                        style: TextStyle(
-                                          fontWeight: FontWeight.bold,
-                                          fontSize: 13,
-                                        ),
-                                      ),
-                                    ],
-                                  ),
+                            TextField(
+                              controller: _guardianPhoneController,
+                              keyboardType: TextInputType.emailAddress,
+                              decoration: InputDecoration(
+                                hintText: "name@email.com",
+                                filled: true,
+                                fillColor: isDark
+                                    ? const Color(0xFF241A10)
+                                    : const Color(0xFFFAF6F2),
+                                border: OutlineInputBorder(
+                                  borderRadius: BorderRadius.circular(12),
+                                  borderSide: BorderSide.none,
                                 ),
-                                const SizedBox(width: 8),
-                                Expanded(
-                                  child: TextField(
-                                    controller: _guardianPhoneController,
-                                    keyboardType: TextInputType.phone,
-                                    decoration: InputDecoration(
-                                      hintText: "803 123 4567",
-                                      filled: true,
-                                      fillColor: isDark
-                                          ? const Color(0xFF241A10)
-                                          : const Color(0xFFFAF6F2),
-                                      border: OutlineInputBorder(
-                                        borderRadius: BorderRadius.circular(12),
-                                        borderSide: BorderSide.none,
-                                      ),
-                                    ),
-                                  ),
-                                ),
-                              ],
+                              ),
                             ),
                             const SizedBox(height: 16),
 
