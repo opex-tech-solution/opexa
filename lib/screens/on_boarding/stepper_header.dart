@@ -3,11 +3,13 @@ import 'package:flutter/material.dart';
 class OpexStepHeader extends StatelessWidget {
   final int currentStep;
   final int totalSteps;
+  final VoidCallback onBackPressed;
 
   const OpexStepHeader({
     super.key,
     required this.currentStep,
     required this.totalSteps,
+    required this.onBackPressed,
   });
 
   @override
@@ -22,7 +24,7 @@ class OpexStepHeader extends StatelessWidget {
               Icons.arrow_back, // or arrow_back
               color: isDark ? Colors.white70 : Colors.black87,
             ),
-            onPressed: () => Navigator.of(context).pop(),
+            onPressed: onBackPressed,
           ),
           const SizedBox(width: 8),
           Expanded(

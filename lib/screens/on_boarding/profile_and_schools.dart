@@ -56,7 +56,11 @@ class _SchoolAboutYouScreenState extends State<SchoolAboutYouScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const OpexStepHeader(currentStep: 3, totalSteps: 6),
+            OpexStepHeader(
+              currentStep: 3,
+              totalSteps: 6,
+              onBackPressed: () => context.go(AppRoutes.schoolCode),
+            ),
             Expanded(
               child: SingleChildScrollView(
                 padding: const EdgeInsets.symmetric(horizontal: 24.0),
@@ -469,7 +473,11 @@ class SchoolPrivacyScreen extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const OpexStepHeader(currentStep: 4, totalSteps: 6),
+            OpexStepHeader(
+              currentStep: 4,
+              totalSteps: 6,
+              onBackPressed: () => context.go(AppRoutes.schoolAboutYou),
+            ),
             Expanded(
               child: Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 24.0),

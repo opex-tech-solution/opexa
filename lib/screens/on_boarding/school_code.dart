@@ -82,7 +82,11 @@ class _SchoolCodeScreenState extends State<SchoolCodeScreen> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               // Connected to Step 2 of 6 stepper header
-              const OpexStepHeader(currentStep: 2, totalSteps: 6),
+              OpexStepHeader(
+                currentStep: 2,
+                totalSteps: 6,
+                onBackPressed: () => context.go(AppRoutes.learningPath),
+              ),
 
               Expanded(
                 child: SingleChildScrollView(

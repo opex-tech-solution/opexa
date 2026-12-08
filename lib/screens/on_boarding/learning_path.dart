@@ -38,7 +38,11 @@ class _LearningPathScreenState extends State<LearningPathScreen> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             // Progress Header (Step 1 of 6)
-            const OpexStepHeader(currentStep: 1, totalSteps: 6),
+            OpexStepHeader(
+              currentStep: 1,
+              totalSteps: 6,
+              onBackPressed: () => context.go(AppRoutes.onboarding),
+            ),
 
             Expanded(
               child: Padding(

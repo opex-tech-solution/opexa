@@ -1,6 +1,9 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+
+import '../routes/widget.dart';
 import 'widget.dart';
 
 // ==========================================
@@ -35,7 +38,11 @@ class _HomeCreateAccountScreenState extends State<HomeCreateAccountScreen> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             // STEP 2 of total steps (e.g., 6 steps total)
-            const OpexStepHeader(currentStep: 2, totalSteps: 6),
+            OpexStepHeader(
+              currentStep: 2,
+              totalSteps: 6,
+              onBackPressed: () => context.go(AppRoutes.learningPath),
+            ),
 
             Expanded(
               child: SingleChildScrollView(
@@ -299,7 +306,11 @@ class _HomeVerifyCodeScreenState extends State<HomeVerifyCodeScreen> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             // STEP 3 of total steps
-            const OpexStepHeader(currentStep: 3, totalSteps: 6),
+            OpexStepHeader(
+              currentStep: 3,
+              totalSteps: 6,
+              onBackPressed: () => context.go(AppRoutes.homeCreateAccount),
+            ),
 
             Expanded(
               child: SingleChildScrollView(

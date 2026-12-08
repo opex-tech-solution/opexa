@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import '../../widgets/widget.dart';
+import '../routes/widget.dart';
 import 'widget.dart';
 
 // ==========================================
@@ -61,7 +63,11 @@ class _HomeAboutYouScreenState extends State<HomeAboutYouScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const OpexStepHeader(currentStep: 3, totalSteps: 6),
+            OpexStepHeader(
+              currentStep: 3,
+              totalSteps: 6,
+              onBackPressed: () => context.go(AppRoutes.homeVerifyCode),
+            ),
             Expanded(
               child: SingleChildScrollView(
                 padding: const EdgeInsets.symmetric(horizontal: 24.0),
@@ -489,7 +495,11 @@ class _HomePrivacyScreenState extends State<HomePrivacyScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const OpexStepHeader(currentStep: 4, totalSteps: 6),
+            OpexStepHeader(
+              currentStep: 4,
+              totalSteps: 6,
+              onBackPressed: () => context.go(AppRoutes.homeAboutYou),
+            ),
             Expanded(
               child: SingleChildScrollView(
                 padding: const EdgeInsets.symmetric(horizontal: 24.0),

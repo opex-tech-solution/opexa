@@ -19,7 +19,11 @@ class AssessmentIntroScreen extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const OpexStepHeader(currentStep: 6, totalSteps: 6),
+            OpexStepHeader(
+              currentStep: 6,
+              totalSteps: 6,
+              onBackPressed: () => context.go(AppRoutes.schoolAboutYou),
+            ),
             Expanded(
               child: SingleChildScrollView(
                 padding: const EdgeInsets.symmetric(horizontal: 24.0),
