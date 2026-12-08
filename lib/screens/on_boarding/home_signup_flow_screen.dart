@@ -461,13 +461,8 @@ class _HomeVerifyCodeScreenState extends State<HomeVerifyCodeScreen> {
                       width: double.infinity,
                       height: 52,
                       child: ElevatedButton(
-                        onPressed: () {
-                          Navigator.of(context).push(
-                            MaterialPageRoute(
-                              builder: (_) => const HomeAboutYouScreen(),
-                            ),
-                          );
-                        },
+                        onPressed: () =>
+                            GoRouter.of(context).go(AppRoutes.homePrivacy),
                         style: ElevatedButton.styleFrom(
                           backgroundColor: Theme.of(context).shadowColor,
                           foregroundColor: Colors.white,

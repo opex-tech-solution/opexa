@@ -24,6 +24,7 @@ class AppRoutes {
   static const String homeCreateAccount = '/home-create-account';
   static const String homeVerifyCode = '/home-verify-code';
   static const String schoolCode = '/school-code';
+  static const String homePrivacy = '/home-privacy';
 
   // authentication screens
   static const String welcomeScreen = '/welcome-screen';
@@ -135,6 +136,10 @@ class AppRouter {
         path: AppRoutes.assessmentIntro,
         builder: (context, state) => const AssessmentIntroScreen(),
       ),
+      GoRoute(
+        path: AppRoutes.homePrivacy,
+        builder: (context, state) => const HomePrivacyScreen(),
+      ),
 
       // Auth routes
       GoRoute(
@@ -208,7 +213,11 @@ class AppRouter {
                       final topicId = state.pathParameters['topicId']!;
                       final skill = state.extra is Skill
                           ? state.extra as Skill
-                          : Skill(topicId, BrickState.unchecked, topicId: topicId);
+                          : Skill(
+                              topicId,
+                              BrickState.unchecked,
+                              topicId: topicId,
+                            );
                       return QuickPracticeScreen(
                         skill: skill,
                         topicId: topicId,
