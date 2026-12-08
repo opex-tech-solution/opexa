@@ -16,7 +16,9 @@ class SchoolAboutYouScreen extends StatefulWidget {
 }
 
 class _SchoolAboutYouScreenState extends State<SchoolAboutYouScreen> {
-  String? selectedClass = "JSS2";
+  // In production, load this value from the learner's school profile/API.
+  // Amaka Obi's school-assigned class in this example is JSS2.
+  final String schoolAssignedClass = "JSS2";
   final TextEditingController _nicknameController = TextEditingController();
   // Dropdown open states
   bool _isSchoolSystemOpen = false;
@@ -162,13 +164,16 @@ class _SchoolAboutYouScreenState extends State<SchoolAboutYouScreen> {
                       physics: const NeverScrollableScrollPhysics(),
                       children: ["JSS1", "JSS2", "JSS3", "SS1", "SS2", "SS3"]
                           .map((cls) {
-                            final isSelected = selectedClass == cls;
+                            final isAssignedClass = schoolAssignedClass == cls;
+
                             return InkWell(
                               borderRadius: BorderRadius.circular(12),
-                              onTap: () => setState(() => selectedClass = cls),
+                              // The school assigns the learner's class.
+                              // This screen does not allow changing it.
+                              onTap: null,
                               child: Ink(
                                 decoration: BoxDecoration(
-                                  color: isSelected
+                                  color: isAssignedClass
                                       ? Theme.of(
                                           context,
                                         ).splashColor.withOpacity(0.3)
@@ -177,22 +182,28 @@ class _SchoolAboutYouScreenState extends State<SchoolAboutYouScreen> {
                                             : Colors.grey.shade300),
                                   borderRadius: BorderRadius.circular(12),
                                   border: Border.all(
-                                    color: isSelected
+                                    color: isAssignedClass
                                         ? const Color(0xFF7EB2FC)
                                         : (isDark
                                               ? const Color(0xFF75695F)
                                               : Colors.grey.shade300),
-                                    width: isSelected ? 1.2 : 1,
+                                    width: isAssignedClass ? 1.5 : 1,
                                   ),
                                 ),
                                 child: Center(
                                   child: Text(
                                     cls,
                                     style: TextStyle(
-                                      color: isDark
-                                          ? Colors.white
-                                          : Colors.black87,
-                                      fontWeight: FontWeight.w600,
+                                      color: isAssignedClass
+                                          ? (isDark
+                                                ? Colors.white
+                                                : Colors.black87)
+                                          : (isDark
+                                                ? Colors.white38
+                                                : Colors.black38),
+                                      fontWeight: isAssignedClass
+                                          ? FontWeight.bold
+                                          : FontWeight.w500,
                                     ),
                                   ),
                                 ),
@@ -200,11 +211,6 @@ class _SchoolAboutYouScreenState extends State<SchoolAboutYouScreen> {
                             );
                           })
                           .toList(),
-                    ),
-                    const SizedBox(height: 6),
-                    Text(
-                      "From your school record. Change it if it’s wrong.",
-                      style: TextStyle(fontSize: 13),
                     ),
                     const SizedBox(height: 16),
                     OpexCustomDropdown(
