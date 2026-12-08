@@ -1,3 +1,4 @@
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../routes/widget.dart';
@@ -16,12 +17,25 @@ class SchoolCodeScreen extends StatefulWidget {
 class _SchoolCodeScreenState extends State<SchoolCodeScreen> {
   final TextEditingController _codeController = TextEditingController();
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
+  late final TapGestureRecognizer _getHelpCardLostRecognizer;
+
+  @override
+  void initState() {
+    super.initState();
+    _getHelpCardLostRecognizer = TapGestureRecognizer()
+      ..onTap = _onGetHelpCardLostTapped;
+  }
+
+  void _onGetHelpCardLostTapped() {
+    showLostSignInCardBottomSheet(context: context);
+  }
 
   bool _hasError = false;
   String _errorMessage = '';
 
   @override
   void dispose() {
+    _getHelpCardLostRecognizer.dispose();
     _codeController.dispose();
     super.dispose();
   }
@@ -199,27 +213,23 @@ class _SchoolCodeScreenState extends State<SchoolCodeScreen> {
                       ),
                     ),
                     const SizedBox(height: 12),
-                    GestureDetector(
-                      onTap: () {
-                        // Handle lost card / help action
-                      },
-                      child: RichText(
-                        text: TextSpan(
-                          style: TextStyle(fontSize: 14),
-                          children: [
-                            TextSpan(
-                              text: "Lost your card? ",
-                              style: TextStyle(color: Color(0xFF7E7672)),
+                    RichText(
+                      text: TextSpan(
+                        style: TextStyle(fontSize: 14),
+                        children: [
+                          TextSpan(
+                            text: "Lost your card? ",
+                            style: TextStyle(color: Color(0xFF7E7672)),
+                          ),
+                          TextSpan(
+                            text: "Get help",
+                            style: TextStyle(
+                              color: Theme.of(context).shadowColor,
+                              fontWeight: FontWeight.bold,
                             ),
-                            TextSpan(
-                              text: "Get help",
-                              style: TextStyle(
-                                color: Theme.of(context).shadowColor,
-                                fontWeight: FontWeight.bold,
-                              ),
-                            ),
-                          ],
-                        ),
+                            recognizer: _getHelpCardLostRecognizer,
+                          ),
+                        ],
                       ),
                     ),
                   ],
