@@ -147,7 +147,7 @@ class AssessmentIntroScreen extends StatelessWidget {
                       context.go(AppRoutes.mainHome);
                     },
                     child: Text(
-                      "I'll do it later",
+                      "Ready",
                       style: TextStyle(
                         color: Theme.of(context).shadowColor,
                         fontWeight: FontWeight.w600,

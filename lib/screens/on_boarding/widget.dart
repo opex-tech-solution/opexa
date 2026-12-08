@@ -9,3 +9,4 @@ export 'home_signup_flow_screen.dart';
 export 'school_code.dart';
 export 'lost_card_sheet.dart';
 export 'home_privacy.dart';
+export 'school_privacy.dart';

@@ -25,6 +25,7 @@ class AppRoutes {
   static const String homeVerifyCode = '/home-verify-code';
   static const String schoolCode = '/school-code';
   static const String homePrivacy = '/home-privacy';
+  static const String schoolPrivacy = '/school-privacy';
 
   // authentication screens
   static const String welcomeScreen = '/welcome-screen';
@@ -119,6 +120,10 @@ class AppRouter {
       GoRoute(
         path: AppRoutes.schoolCode,
         builder: (context, state) => const SchoolCodeScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.schoolPrivacy,
+        builder: (context, state) => const SchoolPrivacyScreen(),
       ),
       GoRoute(
         path: AppRoutes.homeAboutYou,
