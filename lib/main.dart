@@ -10,6 +10,7 @@ Future<void> main() async {
   await ThemeController.init();
   await LessonProgressStore.instance.load();
   await TodayStore.instance.initFromProgress();
+  await TodayStore.instance.initializeNetworkMonitoring();
   runApp(const OpexAApp());
 }
 

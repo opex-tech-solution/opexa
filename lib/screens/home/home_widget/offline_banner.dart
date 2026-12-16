@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-
 import '../../../theme/widget.dart';
 
 /// Shown above the header when the phone has no connection.
@@ -22,7 +21,7 @@ class OfflineBanner extends StatelessWidget {
           Expanded(
             child: Text(
               'Offline. Everything you do is saved on this phone.',
-              style: TextStyle(fontSize: 14, height: 1.3),
+              style: TextStyle(fontSize: 12, height: 1.3),
             ),
           ),
         ],

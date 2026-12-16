@@ -1,8 +1,7 @@
 import 'dart:async';
-
 import 'package:flutter/foundation.dart';
-
 import '../../../api/repositories/lesson_progress_store.dart';
+import '../../../api/services/widget.dart';
 import '../../../models/model.dart';
 import 'today_samples.dart';
 
@@ -13,6 +12,29 @@ class TodayStore extends ValueNotifier<TodayState> {
 
   static final TodayStore instance = TodayStore(TodaySamples.startingPoint);
   final LessonProgressStore _progress = LessonProgressStore.instance;
+  bool _networkListenerAttached = false;
+
+  // Initialises network monitoring and connects it to TodayStore.
+  Future<void> initializeNetworkMonitoring() async {
+    final networkService = NetworkService.instance;
+    await networkService.initialize();
+
+    // prevent duplicate listeners.
+    if (!_networkListenerAttached) {
+      networkService.addListener(_syncNetworkStatus);
+      _networkListenerAttached = true;
+    }
+
+    // immediately synchronise the initial network status.
+    _syncNetworkStatus();
+  }
+
+  // Updates the Home Screen whenever network status chages.
+  void _syncNetworkStatus() {
+    final isOffline = NetworkService.instance.isOffline;
+    if (value.offline == isOffline) return;
+    value = value.copyWith(offline: isOffline);
+  }
 
   Future<void> initFromProgress() async {
     if (!_progress.firstCheckCompleted) {
@@ -49,10 +71,11 @@ class TodayStore extends ValueNotifier<TodayState> {
       }
     }
 
-    final remaining = _progress.learnedTopicIds
-        .where((id) => !orderedTopicIds.contains(id))
-        .toList()
-      ..sort();
+    final remaining =
+        _progress.learnedTopicIds
+            .where((id) => !orderedTopicIds.contains(id))
+            .toList()
+          ..sort();
 
     for (final topicId in [...orderedTopicIds, ...remaining]) {
       if (!_progress.isLearned(topicId)) continue;
@@ -118,9 +141,7 @@ class TodayStore extends ValueNotifier<TodayState> {
       return;
     }
 
-    final index = current.plan.indexWhere(
-      (item) => item.topicId == topicId,
-    );
+    final index = current.plan.indexWhere((item) => item.topicId == topicId);
     if (index < 0) {
       value = updated;
       return;
@@ -160,9 +181,7 @@ class TodayStore extends ValueNotifier<TodayState> {
 
       // Keep a completed history row when the Next Up item wasn't already
       // part of the visible plan.
-      final existingIndex = plan.indexWhere(
-        (item) => item.topicId == topicId,
-      );
+      final existingIndex = plan.indexWhere((item) => item.topicId == topicId);
       if (existingIndex < 0) {
         plan.insert(
           0,
@@ -192,12 +211,12 @@ class TodayStore extends ValueNotifier<TodayState> {
       }
 
       final promoteIndex = plan.indexWhere(
-        (item) =>
-            item.status == LessonStatus.todo && item.topicId != null,
+        (item) => item.status == LessonStatus.todo && item.topicId != null,
       );
       final promoted = promoteIndex < 0 ? null : plan.removeAt(promoteIndex);
       final nextUp = promoted == null ? null : _toNextUp(promoted);
-      final allDone = nextUp == null &&
+      final allDone =
+          nextUp == null &&
           plan.every((item) => item.status == LessonStatus.done);
 
       value = updated.copyWith(
@@ -229,7 +248,8 @@ class TodayStore extends ValueNotifier<TodayState> {
 
     value = updated.copyWith(
       plan: plan,
-      doneForToday: updated.nextUp == null &&
+      doneForToday:
+          updated.nextUp == null &&
           plan.every((item) => item.status == LessonStatus.done),
     );
   }
@@ -284,7 +304,6 @@ class TodayStore extends ValueNotifier<TodayState> {
       notChecked: notChecked,
     );
   }
-
 
   NextUp _toNextUp(PlanItem item) {
     final minuteMatch = RegExp(r'(\d+)').firstMatch(item.caption);
