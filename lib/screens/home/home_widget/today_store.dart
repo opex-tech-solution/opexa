@@ -42,7 +42,10 @@ class TodayStore extends ValueNotifier<TodayState> {
       return;
     }
 
-    value = TodaySamples.firstPlan.copyWith(userName: value.userName);
+    value = TodaySamples.firstPlan.copyWith(
+      userName: value.userName,
+      clearNow: true,
+    );
     _restoreTodaysActivities();
   }
 
@@ -53,7 +56,7 @@ class TodayStore extends ValueNotifier<TodayState> {
 
     value = TodaySamples.firstPlan.copyWith(
       userName: value.userName,
-      now: value.now,
+      clearNow: true,
     );
     _restoreTodaysActivities();
   }

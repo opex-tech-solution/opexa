@@ -258,6 +258,7 @@ class TodayState {
     String? userName,
     DateTime? now,
     bool? offline,
+    bool clearNow = false,
     FirstCheckStage? stage,
     MapCounts? map,
     ClassTopicPrompt? classPrompt,
@@ -271,7 +272,7 @@ class TodayState {
   }) {
     return TodayState(
       userName: userName ?? this.userName,
-      now: now ?? this.now,
+      now: clearNow ? null : now ?? this.now,
       offline: offline ?? this.offline,
       stage: stage ?? this.stage,
       map: map ?? this.map,
