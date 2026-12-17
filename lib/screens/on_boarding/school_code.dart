@@ -180,6 +180,13 @@ class _SchoolCodeScreenState extends State<SchoolCodeScreen> {
                         style: TextStyle(fontSize: 12, color: Colors.grey),
                       ),
                       const SizedBox(height: 20),
+                      // Tilted OpexA Sign-In Card Illustration
+                      Center(
+                        child: _OpexaSignInCard(
+                          learnerName: "Learner name",
+                          codePreview: "OPX-•••-•••",
+                        ),
+                      ),
                     ],
                   ),
                 ),
@@ -241,6 +248,65 @@ class _SchoolCodeScreenState extends State<SchoolCodeScreen> {
               ),
             ],
           ),
+        ),
+      ),
+    );
+  }
+}
+
+class _OpexaSignInCard extends StatelessWidget {
+  final String learnerName;
+  final String codePreview;
+
+  const _OpexaSignInCard({
+    required this.learnerName,
+    required this.codePreview,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Transform.rotate(
+      angle: -0.075, // Subtle counter-clockwise tilt matching the design
+      child: Container(
+        width: 245,
+        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 18),
+        decoration: BoxDecoration(
+          color: Theme.of(context).shadowColor,
+          borderRadius: BorderRadius.circular(16),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const Text(
+              "OPEXA SIGN-IN CARD",
+              style: TextStyle(
+                fontSize: 10.5,
+                fontWeight: FontWeight.w800,
+                letterSpacing: 1.1,
+                color: Colors.white,
+              ),
+            ),
+            const SizedBox(height: 10),
+            Text(
+              learnerName,
+              style: TextStyle(
+                fontSize: 13.5,
+                fontWeight: FontWeight.w500,
+                color: Colors.white.withValues(alpha: 0.85),
+              ),
+            ),
+            const SizedBox(height: 6),
+            Text(
+              codePreview,
+              style: const TextStyle(
+                fontSize: 20,
+                fontWeight: FontWeight.w800,
+                letterSpacing: 1.5,
+                color: Colors.white,
+              ),
+            ),
+          ],
         ),
       ),
     );
