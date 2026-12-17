@@ -358,8 +358,14 @@ class AppRouter {
                     routes: [
                       GoRoute(
                         path: AppRoutes.mainMeWhatGuardianSees,
-                        builder: (context, state) =>
-                            const WhatGuardianSeesScreen(),
+                        builder: (context, state) {
+                          final guardianName = state.extra is String
+                              ? state.extra as String
+                              : 'Guardian';
+                          return WhatGuardianSeesScreen(
+                            guardianName: guardianName,
+                          );
+                        },
                       ),
                     ],
                   ),

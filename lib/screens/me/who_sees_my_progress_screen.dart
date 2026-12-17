@@ -54,7 +54,7 @@ class _WhoSeesMyProgressScreenState extends State<WhoSeesMyProgressScreen> {
     });
 
     FocusScope.of(context).unfocus();
-    _showMessage('Invite sent to $name');
+    _showMessage(context, 'Invite sent to $name');
   }
 
   void _cancelInvite() {
@@ -84,7 +84,10 @@ class _WhoSeesMyProgressScreenState extends State<WhoSeesMyProgressScreen> {
             child: const Text('Keep guardian'),
           ),
           FilledButton(
-            onPressed: () => Navigator.pop(dialogContext, true),
+            onPressed: () {
+              Navigator.pop(dialogContext, true);
+              _showMessage(context, '$_guardianName removed as your Guardian');
+            },
             child: const Text('Remove'),
           ),
         ],
@@ -119,15 +122,15 @@ class _WhoSeesMyProgressScreenState extends State<WhoSeesMyProgressScreen> {
     if (confirmed == true && mounted) _cancelInvite();
   }
 
-  void _previewGuardian() {
+  void _previewGuardian(String guardianName) {
     GoRouter.of(context).push(
       '${AppRoutes.mainMe}/${AppRoutes.mainMeWhoSeesProgress}/'
-      '${AppRoutes.mainMeWhatGuardianSees}',
+      '${AppRoutes.mainMeWhatGuardianSees}', extra: guardianName,
     );
   }
 
-  void _showMessage(String message) {
-    ToastPill(message);
+  void _showMessage(BuildContext context, String message) {
+    showCustomToast(context, message);
   }
 
   @override
@@ -211,7 +214,7 @@ class _WhoSeesMyProgressScreenState extends State<WhoSeesMyProgressScreen> {
           if (_hasGuardian)
             _buildAccessTile(
               icon: _status == _GuardianStatus.pending
-                  ? Icons.hourglass_top
+                  ? Icons.hourglass_empty
                   : Icons.people_outline,
               title: _status == _GuardianStatus.pending
                   ? 'Invite sent · waiting for $_guardianName'
@@ -338,14 +341,14 @@ class _WhoSeesMyProgressScreenState extends State<WhoSeesMyProgressScreen> {
           _secondaryButton(
             'Preview what they’ll see',
             Icons.visibility_outlined,
-            _previewGuardian,
+            () => _previewGuardian(_guardianName),
           ),
           const SizedBox(height: 12),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               TextButton(
-                onPressed: () => _showMessage('Invite sent again.'),
+                onPressed: () => _showMessage(context, 'Invite sent again.'),
                 child: const Text('Send again'),
               ),
               TextButton(
@@ -398,7 +401,7 @@ class _WhoSeesMyProgressScreenState extends State<WhoSeesMyProgressScreen> {
           _secondaryButton(
             'See what $_firstName sees',
             Icons.visibility_outlined,
-            _previewGuardian,
+            () => _previewGuardian(_guardianName),
           ),
           const SizedBox(height: 12),
           Row(
@@ -574,6 +577,7 @@ class _WhoSeesMyProgressScreenState extends State<WhoSeesMyProgressScreen> {
     VoidCallback onPressed, {
     bool isCancel = false,
     bool inviteGuardian = false,
+    bool isDark = false,
   }) {
     final c = context.colors;
 
@@ -588,7 +592,13 @@ class _WhoSeesMyProgressScreenState extends State<WhoSeesMyProgressScreen> {
           style: TextStyle(
             fontWeight: FontWeight.bold,
             fontSize: 15,
-            color: inviteGuardian ? c.accent : null,
+            color: isDark
+                ? Colors.black87
+                : inviteGuardian
+                ? c.accent
+                : isCancel
+                ? c.accent
+                : Colors.white,
           ),
         ),
         style: ElevatedButton.styleFrom(

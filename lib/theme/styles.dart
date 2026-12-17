@@ -38,6 +38,9 @@ abstract class Styles {
       primaryColor: const Color(0xff2D58A2),
       scaffoldBackgroundColor: colors.background,
       cardColor: isDarkTheme ? const Color(0xFF322418) : Colors.white,
+      indicatorColor: isDarkTheme
+          ? const Color(0xFFEBE2DE)
+          : const Color(0xFF3E2E20),
       hoverColor: isDarkTheme
           ? const Color(0xFF3E2E20)
           : const Color(0xFFEBE2DE),
