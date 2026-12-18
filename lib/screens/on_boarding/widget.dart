@@ -10,3 +10,4 @@ export 'school_code.dart';
 export 'lost_card_sheet.dart';
 export 'home_privacy.dart';
 export 'school_privacy.dart';
+export 'get_help_code.dart';

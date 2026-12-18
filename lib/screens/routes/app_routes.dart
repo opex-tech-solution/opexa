@@ -23,6 +23,7 @@ class AppRoutes {
   static const String assessmentIntro = '/assessment-intro';
   static const String homeCreateAccount = '/home-create-account';
   static const String homeVerifyCode = '/home-verify-code';
+  static const String getHelpSchoolCode = '/get-help-school-code';
   static const String schoolCode = '/school-code';
   static const String homePrivacy = '/home-privacy';
   static const String schoolPrivacy = '/school-privacy';
@@ -103,7 +104,7 @@ class AppRouter {
       // ── Existing screens ────────────────────────────────────────────────
       GoRoute(
         path: AppRoutes.splash,
-        builder: (context, state) => const OpexxaSplashScreen(),
+        builder: (context, state) => const OpexaSplashScreen(),
       ),
       GoRoute(
         path: AppRoutes.onboarding,
@@ -120,6 +121,10 @@ class AppRouter {
       GoRoute(
         path: AppRoutes.schoolCode,
         builder: (context, state) => const SchoolCodeScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.getHelpSchoolCode,
+        builder: (context, state) => const GetHelpSchoolCodeScreen(),
       ),
       GoRoute(
         path: AppRoutes.schoolPrivacy,

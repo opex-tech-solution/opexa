@@ -2,14 +2,14 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'widget.dart'; // Points to your onboarding screen file
 
-class OpexxaSplashScreen extends StatefulWidget {
-  const OpexxaSplashScreen({super.key});
+class OpexaSplashScreen extends StatefulWidget {
+  const OpexaSplashScreen({super.key});
 
   @override
-  State<OpexxaSplashScreen> createState() => _OpexxaSplashScreenState();
+  State<OpexaSplashScreen> createState() => _OpexaSplashScreenState();
 }
 
-class _OpexxaSplashScreenState extends State<OpexxaSplashScreen>
+class _OpexaSplashScreenState extends State<OpexaSplashScreen>
     with SingleTickerProviderStateMixin {
   late final AnimationController _controller;
   late final Animation<double> _fadeAnimation;

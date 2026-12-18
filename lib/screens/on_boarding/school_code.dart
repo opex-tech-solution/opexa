@@ -27,7 +27,10 @@ class _SchoolCodeScreenState extends State<SchoolCodeScreen> {
   }
 
   void _onGetHelpCardLostTapped() {
-    showLostSignInCardBottomSheet(context: context);
+    showLostSignInCardBottomSheet(
+      context: context,
+      onOkPressed: () => context.go(AppRoutes.getHelpSchoolCode),
+    );
   }
 
   bool _hasError = false;
